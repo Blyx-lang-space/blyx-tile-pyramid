@@ -1,0 +1,36 @@
+use std::cli;
+use vendor::tile_pyramid::tile_pyramid;
+
+fn main() {
+    let mut state = tile_pyramid_start();
+    state = tile_pyramid_step(state, "seed", 2.0);
+    println!(tile_pyramid_command(state));
+    state = tile_pyramid_step(state, "level", 1.0);
+    println!(tile_pyramid_command(state));
+    state = tile_pyramid_step(state, "level", 2.0);
+    println!(tile_pyramid_command(state));
+    state = tile_pyramid_step(state, "level", 1.0);
+    println!(tile_pyramid_command(state));
+    state = tile_pyramid_step(state, "level", 0.0);
+    println!(tile_pyramid_command(state));
+    state = tile_pyramid_step(state, "publish", 0.0);
+    println!(tile_pyramid_command(state));
+    println!(len(tile_pyramid_step([], "bad", 0.0)));
+    println!(tile_pyramid_command(tile_pyramid_step(tile_pyramid_start(), "unrecognized", 0.0)));
+    println!(len(tile_pyramid_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "seed");
+    events = args_push(events, "level");
+    events = args_push(events, "level");
+    events = args_push(events, "level");
+    events = args_push(events, "publish");
+    println!(tile_pyramid_command(tile_pyramid_replay(events, [2, 2, 1, 0, 0])));
+    let branch_0 = tile_pyramid_step([0, 0, 0], "seed", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && tile_pyramid_command(branch_0) == "render_level");
+    let branch_1 = tile_pyramid_step([1, 1, 0], "level", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && tile_pyramid_command(branch_1) == "render_parent");
+    let branch_2 = tile_pyramid_step([1, 0, 0], "level", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && tile_pyramid_command(branch_2) == "build_tile_index");
+    let branch_3 = tile_pyramid_step([2, 0, 0], "publish", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && tile_pyramid_command(branch_3) == "expose_tiles");
+}

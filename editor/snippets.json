@@ -1,0 +1,27 @@
+{
+  "tile_pyramid_start": {
+    "prefix": "tile_pyramid_start",
+    "body": "tile_pyramid_start()",
+    "description": "Tile Pyramid \u00b7 Publish pyramid levels in descending zoom order and close only after zoom zero is complete."
+  },
+  "tile_pyramid_step": {
+    "prefix": "tile_pyramid_step",
+    "body": "tile_pyramid_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Tile Pyramid \u00b7 Publish pyramid levels in descending zoom order and close only after zoom zero is complete."
+  },
+  "tile_pyramid_command": {
+    "prefix": "tile_pyramid_command",
+    "body": "tile_pyramid_command(${1:snapshot})",
+    "description": "Tile Pyramid \u00b7 Publish pyramid levels in descending zoom order and close only after zoom zero is complete."
+  },
+  "tile_pyramid_replay": {
+    "prefix": "tile_pyramid_replay",
+    "body": "tile_pyramid_replay(${1:events}, ${2:values})",
+    "description": "Tile Pyramid \u00b7 Publish pyramid levels in descending zoom order and close only after zoom zero is complete."
+  },
+  "Import tile_pyramid": {
+    "prefix": "use_tile_pyramid",
+    "body": "use vendor::tile_pyramid::tile_pyramid;",
+    "description": "Import the installed Tile Pyramid module"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "blyx-tile-pyramid",
+  "displayName": "Tile Pyramid for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Publish pyramid levels in descending zoom order and close only after zoom zero is complete.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/tile_pyramid.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-tile-pyramid.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
