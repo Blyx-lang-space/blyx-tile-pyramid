@@ -2,7 +2,9 @@
 
 Publish pyramid levels in descending zoom order and close only after zoom zero is complete.
 
-Maps, environment and scientific acquisition · framework · 0.1.1
+Maps, environment and scientific acquisition · framework · 0.1.2
+
+Framework bird: Blue-footed booby.
 
 ## Drive the workflow
 
@@ -30,10 +32,10 @@ blyxc native-run main.blyx -- seed 2 level 2 level 1 level 0 publish 0
 ## Try the published project
 
 ```sh
-nest demo tile_pyramid@0.1.1
+nest demo tile_pyramid@0.1.2
 blyxc native-run tile_pyramid-demo/main.blyx
 ```
 
-Install with `nest add tile_pyramid@0.1.1` and import `vendor::tile_pyramid::tile_pyramid`.
+Install with `nest add tile_pyramid@0.1.2` and import `vendor::tile_pyramid::tile_pyramid`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

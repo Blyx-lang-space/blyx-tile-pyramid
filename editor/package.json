@@ -2,7 +2,7 @@
   "name": "blyx-tile-pyramid",
   "displayName": "Tile Pyramid for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Publish pyramid levels in descending zoom order and close only after zoom zero is complete.",
   "license": "MIT",
   "engines": {
