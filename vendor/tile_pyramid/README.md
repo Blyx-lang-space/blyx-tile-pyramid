@@ -2,7 +2,7 @@
 
 Publish pyramid levels in descending zoom order and close only after zoom zero is complete.
 
-Maps, environment and scientific acquisition · framework · 0.1.2
+Maps, environment and scientific acquisition · framework · 0.1.3
 
 Framework bird: Blue-footed booby.
 
@@ -39,3 +39,20 @@ blyxc native-run tile_pyramid-demo/main.blyx
 Install with `nest add tile_pyramid@0.1.2` and import `vendor::tile_pyramid::tile_pyramid`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/tile_pyramid/verify_install.blyx
+```
+
+On success it prints `tile_pyramid: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 14 checks from your own Blyx test program, import `vendor::tile_pyramid::verification` and call `tile_pyramid_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `tile_pyramid_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->

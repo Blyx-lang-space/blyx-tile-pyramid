@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = tile_pyramid_verify_install();
+    if failed != 0 {
+        stderr_line("tile_pyramid: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(tile_pyramid_check_name(failed));
+        process_exit(1);
+    }
+    println!("tile_pyramid: installation checks passed");
+}

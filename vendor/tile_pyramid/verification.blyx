@@ -1,0 +1,57 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use tile_pyramid;
+
+pub fn tile_pyramid_verify_install() -> i64 {
+    let mut state = tile_pyramid_start();
+    state = tile_pyramid_step(state, "seed", 2.0);
+    if (tile_pyramid_command(state)) != "render_level" { return 1; }
+    state = tile_pyramid_step(state, "level", 1.0);
+    if (tile_pyramid_command(state)) != "reject" { return 2; }
+    state = tile_pyramid_step(state, "level", 2.0);
+    if (tile_pyramid_command(state)) != "render_parent" { return 3; }
+    state = tile_pyramid_step(state, "level", 1.0);
+    if (tile_pyramid_command(state)) != "render_parent" { return 4; }
+    state = tile_pyramid_step(state, "level", 0.0);
+    if (tile_pyramid_command(state)) != "build_tile_index" { return 5; }
+    state = tile_pyramid_step(state, "publish", 0.0);
+    if (tile_pyramid_command(state)) != "expose_tiles" { return 6; }
+    if (len(tile_pyramid_step([], "bad", 0.0))) != 0 { return 7; }
+    if (tile_pyramid_command(tile_pyramid_step(tile_pyramid_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(tile_pyramid_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "seed");
+    events = args_push(events, "level");
+    events = args_push(events, "level");
+    events = args_push(events, "level");
+    events = args_push(events, "publish");
+    if (tile_pyramid_command(tile_pyramid_replay(events, [2, 2, 1, 0, 0]))) != "expose_tiles" { return 10; }
+    let branch_0 = tile_pyramid_step([0, 0, 0], "seed", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && tile_pyramid_command(branch_0) == "render_level") != true { return 11; }
+    let branch_1 = tile_pyramid_step([1, 1, 0], "level", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && tile_pyramid_command(branch_1) == "render_parent") != true { return 12; }
+    let branch_2 = tile_pyramid_step([1, 0, 0], "level", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && tile_pyramid_command(branch_2) == "build_tile_index") != true { return 13; }
+    let branch_3 = tile_pyramid_step([2, 0, 0], "publish", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && tile_pyramid_command(branch_3) == "expose_tiles") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn tile_pyramid_check_name(code: i64) -> str {
+    if code == 1 { return "seed 2.0: render_level"; }
+    if code == 2 { return "level 1.0: reject"; }
+    if code == 3 { return "level 2.0: render_parent"; }
+    if code == 4 { return "level 1.0: render_parent"; }
+    if code == 5 { return "level 0.0: build_tile_index"; }
+    if code == 6 { return "publish 0.0: expose_tiles"; }
+    if code == 7 { return "len(tile_pyramid_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "tile_pyramid_command(tile_pyramid_step(tile_pyramid_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(tile_pyramid_replay(args_new(), [1]))"; }
+    if code == 10 { return "tile_pyramid_command(tile_pyramid_replay(events, [2, 2, 1, 0, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && tile_pyramid_command(branch_0) == \"render_level\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && tile_pyramid_command(branch_1) == \"render_parent\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && tile_pyramid_command(branch_2) == \"build_tile_index\""; }
+    if code == 14 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && tile_pyramid_command(branch_3) == \"expose_tiles\""; }
+    ""
+}
