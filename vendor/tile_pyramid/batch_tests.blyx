@@ -1,0 +1,23 @@
+use std::cli;
+use tile_pyramid;
+use batch;
+
+fn main() {
+    let first = tile_pyramid_replay_chunk(tile_pyramid_start(), args_push(args_push(args_new(), "seed"), "unrecognized"), [2.0, 0]);
+    let checkpoint = tile_pyramid_resume(first);
+    let tail = tile_pyramid_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "level"), "level"), "level"), "publish"), [2.0, 1.0, 0.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || tile_pyramid_command(checkpoint) != "render_level" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = tile_pyramid_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "seed"), "level"), "level"), "level"), "publish"), [2.0, 2.0, 1.0, 0.0, 0.0]);
+    let recovered = tile_pyramid_resume(tail);
+    if len(recovered) != 3 || tile_pyramid_command(recovered) != "expose_tiles" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = tile_pyramid_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || tile_pyramid_command(tile_pyramid_resume(empty)) != "render_level" { process_exit(5); }
+    if at(tile_pyramid_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(tile_pyramid_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(tile_pyramid_resume([0, 0, -1, 0, 0])) != 0 || len(tile_pyramid_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = tile_pyramid_replay_chunk(tile_pyramid_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
