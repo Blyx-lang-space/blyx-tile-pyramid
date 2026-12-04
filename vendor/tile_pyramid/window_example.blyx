@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use tile_pyramid;
+
+fn main() {
+    let initial = tile_pyramid_cursor();
+    let first = tile_pyramid_replay_window(initial, 0, args_push(args_new(), "seed"), [2.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "seed"), "level"), "level"), "level"), "publish");
+    let values = [2.0, 2.0, 1.0, 0.0, 0.0];
+    let finished = tile_pyramid_replay_window(first, 0, remaining, values);
+    let repeated = tile_pyramid_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(tile_pyramid_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
